@@ -3,72 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品集 · suantea（asuan）</title>
+<title>作品集 · suantea</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f9cf0'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>S</text></svg>">
 <style>
-  :root{--ink:#1c2733;--sub:#5b6b7b;--line:#e6ebf0;--bg:#fbfcfe;--accent:#1f4e79;--tag:#eef4fa}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
-  .wrap{max-width:900px;margin:0 auto;padding:56px 24px 80px}
-  h1{font-size:30px;letter-spacing:.5px}
-  .lede{margin-top:10px;color:var(--sub);font-size:16px}
-  .intro{margin-top:22px;font-size:15px;color:#3a4756}
-  h2{font-size:14px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
-  .card a{color:var(--accent);text-decoration:none;font-weight:600;font-size:17px}
-  .card a:hover{text-decoration:underline}
-  .desc{margin-top:6px;color:#3a4756;font-size:15px}
-  .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-  .tag{background:var(--tag);color:#3c6288;border-radius:20px;padding:2px 10px;font-size:12px}
-  .note{margin-top:34px;font-size:13px;color:var(--sub)}
+:root{
+  --bg:#0f1720; --bg2:#131d28; --card:#18232f; --card2:#1d2a38;
+  --ink:#eaf1f8; --sub:#9db0c2; --line:#26374a; --accent:#4f9cf0; --accent2:#7c5cff;
+  --tag:#1f2f42; --tagink:#a9c6e8;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f6f9fc; --bg2:#eef3f9; --card:#ffffff; --card2:#f7fafd;
+    --ink:#16222e; --sub:#5b6b7b; --line:#e2e9f0; --accent:#1f6fd0; --accent2:#6b4be0;
+    --tag:#eaf2fb; --tagink:#2f5f96; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:
+   radial-gradient(1200px 600px at 15% -10%, color-mix(in srgb,var(--accent) 14%, transparent), transparent 60%),
+   radial-gradient(900px 500px at 110% 10%, color-mix(in srgb,var(--accent2) 12%, transparent), transparent 55%),
+   var(--bg);
+  line-height:1.7;min-height:100vh}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 24px 90px}
+nav{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+nav .brand{font-weight:700;letter-spacing:.4px}
+nav .links a{color:var(--sub);text-decoration:none;margin-left:22px}
+nav .links a:hover{color:var(--accent)}
+.hero{padding:64px 0 40px;text-align:left}
+.eyebrow{color:var(--accent);font-size:13px;letter-spacing:3px;font-weight:600;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.15;margin:14px 0 0;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(120deg,var(--ink),color-mix(in srgb,var(--accent) 70%, var(--ink)));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{margin-top:18px;font-size:clamp(16px,2.4vw,19px);color:var(--sub);max-width:640px}
+.cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;
+  text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent;transition:.2s}
+.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px -8px color-mix(in srgb,var(--accent) 70%, transparent)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--card)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:44px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.stat b{display:block;font-size:30px;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{color:var(--sub);font-size:13px}
+h2{font-size:13px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin:56px 0 20px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;
+  display:flex;flex-direction:column;transition:.22s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%, var(--line));
+  box-shadow:0 16px 40px -22px color-mix(in srgb,var(--accent) 80%, transparent)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%, var(--card)),color-mix(in srgb,var(--accent2) 28%, var(--card)));margin-bottom:14px}
+.card h3{font-size:18px;font-weight:700}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.card p{margin-top:8px;color:var(--sub);font-size:14.5px;flex:1}
+.tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.tag{background:var(--tag);color:var(--tagink);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:500}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:720px){.principles{grid-template-columns:1fr}}
+.pr{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pr b{display:block;font-size:15px;margin-bottom:6px}
+.pr span{color:var(--sub);font-size:13.5px}
+footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:var(--sub);font-size:13px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>作品集 · suantea</h1>
-  <p class="lede">知识工作者的 AI 提效工具，与用仿真驱动平衡设计的原创桌游。</p>
-  <p class="intro">这里的每个作品都坚持三条：可直接用、可验证、免费。工具类面向「每天处理大量文档、但不写代码」的专业人士；桌游用蒙特卡洛仿真而非手感来保证平衡。</p>
+  <nav>
+    <span class="brand">suantea · 作品集</span>
+    <span class="links"><a href="#works">作品</a><a href="#method">方法</a><a href="https://github.com/suantea">GitHub</a></span>
+  </nav>
 
-  <h2>工具 · Productivity Tools</h2>
+  <header class="hero">
+    <div class="eyebrow">Knowledge Work × AI</div>
+    <h1>把重复劳动，<br>变成能复用的工具。</h1>
+    <p class="lede">面向「每天处理大量文档、但不写代码」的专业人士：把长文档、会议纪要、文件归档、写作返工这些高频痛点，做成可直接用、可验证、免费的开源工具。另有一个用仿真驱动平衡设计的原创桌游。</p>
+    <div class="cta">
+      <a class="btn primary" href="#works">看作品 →</a>
+      <a class="btn ghost" href="https://github.com/suantea">GitHub 主页</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>开源作品</span></div>
+      <div class="stat"><b>5 + 1</b><span>提效工具 + 桌游</span></div>
+      <div class="stat"><b>MIT</b><span>全部免费开源</span></div>
+    </div>
+  </header>
 
-  <div class="card">
-    <a href="https://github.com/suantea/ai-doc-kit">ai-doc-kit</a>
-    <div class="desc">AI 处理长文档（50 页+）的三层拆解法：提示词包 + PDF 拆页工具，把长报告变成结构化信息。</div>
-    <div class="tags"><span class="tag">LLM</span><span class="tag">文档处理</span><span class="tag">提示词</span></div>
+  <h2 id="works">作品 · Works</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="ic">📄</div>
+      <h3><a href="https://github.com/suantea/ai-doc-kit">ai-doc-kit</a></h3>
+      <p>AI 处理长文档（50 页+）的三层拆解法：提示词包 + PDF 拆页工具，把长报告变成结构化信息。</p>
+      <div class="tags"><span class="tag">LLM</span><span class="tag">文档处理</span><span class="tag">提示词</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">🎙️</div>
+      <h3><a href="https://github.com/suantea/meeting-minutes-kit">meeting-minutes-kit</a></h3>
+      <p>会议纪要三层提炼：转写稿 → 结论 / 待办 / 悬而未决，输出可勾选待办清单（纯 Python、离线）。</p>
+      <div class="tags"><span class="tag">会议纪要</span><span class="tag">自动化</span><span class="tag">离线</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">🗂️</div>
+      <h3><a href="https://github.com/suantea/file-organizer">file-organizer</a></h3>
+      <p>一键归档散乱文件：按类型 / 扩展名 / 日期分类，默认预览、绝不覆盖、一条命令撤销。</p>
+      <div class="tags"><span class="tag">文件管理</span><span class="tag">CLI</span><span class="tag">可撤销</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">✍️</div>
+      <h3><a href="https://github.com/suantea/writing-checklist">writing-checklist</a></h3>
+      <p>AI 写作自检清单（5 组检查项）+ 体检脚本：扫套话、绝对化、超长句、模糊数量，发布前快速过关。</p>
+      <div class="tags"><span class="tag">写作</span><span class="tag">编辑</span><span class="tag">质量门</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">🧭</div>
+      <h3><a href="https://github.com/suantea/ai-tool-guide">ai-tool-guide</a></h3>
+      <p>AI 工具选型对照表：25+ 款工具、七条场景线，区分「实测」与「公开资料」，附机器可读 CSV。</p>
+      <div class="tags"><span class="tag">选型</span><span class="tag">对照表</span><span class="tag">知识工作</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">🎲</div>
+      <h3><a href="https://github.com/suantea/tietie-virus">tietie-virus</a></h3>
+      <p>防艾科普社交推理桌游《贴贴病毒》/《阻断七十二小时》：完整规则书 + 法官手册 + 四轮蒙特卡洛平衡仿真（每配置 20,000 局）。</p>
+      <div class="tags"><span class="tag">桌游设计</span><span class="tag">平衡仿真</span><span class="tag">公共健康</span></div>
+    </div>
   </div>
 
-  <div class="card">
-    <a href="https://github.com/suantea/meeting-minutes-kit">meeting-minutes-kit</a>
-    <div class="desc">会议纪要三层提炼：转写稿 → 结论 / 待办 / 悬而未决，输出可勾选待办清单（纯 Python、离线）。</div>
-    <div class="tags"><span class="tag">会议纪要</span><span class="tag">自动化</span><span class="tag">离线</span></div>
+  <h2 id="method">怎么做 · Method</h2>
+  <div class="principles">
+    <div class="pr"><b>① 可直接用</b><span>不做「看起来厉害」的演示，每个工具都能装、能跑、能落到真实工作流。</span></div>
+    <div class="pr"><b>② 可验证</b><span>该有数据的地方给数据：工具带自动化测试，桌游给蒙特卡洛仿真与置信区间。</span></div>
+    <div class="pr"><b>③ 免费开源</b><span>全部 MIT，零门槛使用；先自己用够，再谈有没有人需要。</span></div>
   </div>
 
-  <div class="card">
-    <a href="https://github.com/suantea/file-organizer">file-organizer</a>
-    <div class="desc">一键归档散乱文件：按类型 / 扩展名 / 日期分类，默认预览、绝不覆盖、一条命令撤销。</div>
-    <div class="tags"><span class="tag">文件管理</span><span class="tag">CLI</span><span class="tag">可撤销</span></div>
-  </div>
-
-  <div class="card">
-    <a href="https://github.com/suantea/writing-checklist">writing-checklist</a>
-    <div class="desc">AI 写作自检清单（5 组检查项）+ 体检脚本：扫套话、绝对化、超长句、模糊数量，发布前快速过关。</div>
-    <div class="tags"><span class="tag">写作</span><span class="tag">编辑</span><span class="tag">质量门</span></div>
-  </div>
-
-  <div class="card">
-    <a href="https://github.com/suantea/ai-tool-guide">ai-tool-guide</a>
-    <div class="desc">AI 工具选型对照表：25+ 款工具、七条场景线，区分「实测」与「公开资料」，附机器可读 CSV。</div>
-    <div class="tags"><span class="tag">选型</span><span class="tag">对照表</span><span class="tag">知识工作</span></div>
-  </div>
-
-  <h2>游戏 · Board Game</h2>
-
-  <div class="card">
-    <a href="https://github.com/suantea/tietie-virus">tietie-virus</a>
-    <div class="desc">防艾科普社交推理桌游《贴贴病毒》/《阻断七十二小时》：完整规则书 + 法官手册 + 四轮蒙特卡洛平衡仿真（每配置 20,000 局）。</div>
-    <div class="tags"><span class="tag">桌游设计</span><span class="tag">平衡仿真</span><span class="tag">公共健康</span></div>
-  </div>
-
-  <p class="note">全部作品免费使用（MIT），欢迎试用后反馈哪里不好用。<br>本页由 AI 辅助整理，内容为本人实际制作与验证。</p>
+  <footer>
+    <span>© 2026 suantea · 作品均免费开源（MIT）</span>
+    <span>本页内容由 AI 辅助整理，为本人实际制作与验证 · <a href="https://github.com/suantea">GitHub</a></span>
+  </footer>
 </div>
 </body>
 </html>
