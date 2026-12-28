@@ -15,6 +15,7 @@
 <meta name="twitter:description" content="知识工作者的 AI 提效工具 · 6 个开源作品，全部免费（MIT）。">
 <meta name="twitter:image" content="https://suantea.github.io/portfolio/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f9cf0'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>S</text></svg>">
+<!-- skip-check -->
 <style>
 :root{
   --bg:#0f1720; --bg2:#131d28; --card:#18232f; --card2:#1d2a38;
@@ -68,6 +69,7 @@ h2{font-size:13px;letter-spacing:3px;color:var(--accent);text-transform:uppercas
 .card h3{font-size:18px;font-weight:700}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--accent)}
+.card .shot{width:100%;height:auto;max-height:230px;object-fit:contain;display:block;border-radius:12px;border:1px solid var(--line);background:#0d1117;margin:12px 0 4px}
 .card p{margin-top:8px;color:var(--sub);font-size:14.5px;flex:1}
 .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
 .tag{background:var(--tag);color:var(--tagink);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:500}
@@ -82,6 +84,7 @@ footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:v
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
+<!-- /skip-check -->
 </head>
 <body>
 <div class="wrap">
@@ -110,6 +113,7 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="card">
       <div class="ic">📄</div>
       <h3><a href="https://github.com/suantea/ai-doc-kit">ai-doc-kit</a></h3>
+      <img class="shot" src="thumbs/ai-doc-kit.png" alt="PDF 拆页与长文档三层拆解的运行示意" loading="lazy">
       <p>AI 处理长文档（50 页+）的三层拆解法：提示词包 + PDF 拆页工具，把长报告变成结构化信息。</p>
       <div class="tags"><span class="tag">LLM</span><span class="tag">文档处理</span><span class="tag">提示词</span></div>
       <div class="cb"><img src="https://github.com/suantea/ai-doc-kit/actions/workflows/test.yml/badge.svg" alt="CI"><img src="https://img.shields.io/github/v/release/suantea/ai-doc-kit?display_name=tag&color=1f6fd0" alt="release"></div>
@@ -117,6 +121,7 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="card">
       <div class="ic">🎙️</div>
       <h3><a href="https://github.com/suantea/meeting-minutes-kit">meeting-minutes-kit</a></h3>
+      <img class="shot" src="thumbs/meeting-minutes-kit.png" alt="纪要脚本生成结论、待办与 CSV 的运行示意" loading="lazy">
       <p>会议纪要三层提炼：转写稿 → 结论 / 待办 / 悬而未决，输出可勾选待办清单（纯 Python、离线）。</p>
       <div class="tags"><span class="tag">会议纪要</span><span class="tag">自动化</span><span class="tag">离线</span></div>
       <div class="cb"><img src="https://github.com/suantea/meeting-minutes-kit/actions/workflows/test.yml/badge.svg" alt="CI"><img src="https://img.shields.io/github/v/release/suantea/meeting-minutes-kit?display_name=tag&color=1f6fd0" alt="release"></div>
@@ -124,6 +129,7 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="card">
       <div class="ic">🗂️</div>
       <h3><a href="https://github.com/suantea/file-organizer">file-organizer</a></h3>
+      <img class="shot" src="thumbs/file-organizer.png" alt="文件自动归档的预览与撤销命令示意" loading="lazy">
       <p>一键归档散乱文件：按类型 / 扩展名 / 日期分类，默认预览、绝不覆盖、一条命令撤销。</p>
       <div class="tags"><span class="tag">文件管理</span><span class="tag">CLI</span><span class="tag">可撤销</span></div>
       <div class="cb"><img src="https://github.com/suantea/file-organizer/actions/workflows/test.yml/badge.svg" alt="CI"><img src="https://img.shields.io/github/v/release/suantea/file-organizer?display_name=tag&color=1f6fd0" alt="release"></div>
@@ -131,6 +137,7 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="card">
       <div class="ic">✍️</div>
       <h3><a href="https://github.com/suantea/writing-checklist">writing-checklist</a></h3>
+      <img class="shot" src="thumbs/writing-checklist.png" alt="写作体检脚本扫描套话与超长句的输出示意" loading="lazy">
       <p>AI 写作自检清单（5 组检查项）+ 体检脚本：扫套话、绝对化、超长句、模糊数量，发布前快速过关。</p>
       <div class="tags"><span class="tag">写作</span><span class="tag">编辑</span><span class="tag">质量门</span></div>
       <div class="cb"><img src="https://github.com/suantea/writing-checklist/actions/workflows/test.yml/badge.svg" alt="CI"><img src="https://img.shields.io/github/v/release/suantea/writing-checklist?display_name=tag&color=1f6fd0" alt="release"></div>
@@ -138,6 +145,7 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="card">
       <div class="ic">🧭</div>
       <h3><a href="https://github.com/suantea/ai-tool-guide">ai-tool-guide</a></h3>
+      <img class="shot" src="thumbs/ai-tool-guide.png" alt="工具选型场景速查表预览" loading="lazy">
       <p>AI 工具选型对照表：25+ 款工具、七条场景线，区分「实测」与「公开资料」，附机器可读 CSV。</p>
       <div class="tags"><span class="tag">选型</span><span class="tag">对照表</span><span class="tag">知识工作</span></div>
       <div class="cb"><img src="https://github.com/suantea/ai-tool-guide/actions/workflows/test.yml/badge.svg" alt="CI"><img src="https://img.shields.io/github/v/release/suantea/ai-tool-guide?display_name=tag&color=1f6fd0" alt="release"></div>
@@ -145,6 +153,7 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="card">
       <div class="ic">🎲</div>
       <h3><a href="https://github.com/suantea/tietie-virus">tietie-virus</a></h3>
+      <img class="shot" src="thumbs/tietie-virus.png" alt="蒙特卡洛平衡仿真胜率迭代结果" loading="lazy">
       <p>防艾科普社交推理桌游《贴贴病毒》/《阻断七十二小时》：完整规则书 + 法官手册 + 四轮蒙特卡洛平衡仿真（每配置 20,000 局）。</p>
       <div class="tags"><span class="tag">桌游设计</span><span class="tag">平衡仿真</span><span class="tag">公共健康</span></div>
       <div class="cb"><img src="https://github.com/suantea/tietie-virus/actions/workflows/test.yml/badge.svg" alt="CI"><img src="https://img.shields.io/github/v/release/suantea/tietie-virus?display_name=tag&color=1f6fd0" alt="release"></div>
